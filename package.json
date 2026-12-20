@@ -1,0 +1,18 @@
+{
+  "name": "cdp-browser-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "零依赖的调试浏览器快速启动 + 极简 CDP 客户端 + 页面/接口探查 + 可配置后处理（脱敏版）",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "launch": "node scripts/launch.mjs",
+    "targets": "node scripts/cdp.mjs targets",
+    "outline": "node scripts/probe.mjs outline",
+    "net": "node scripts/probe.mjs net",
+    "post": "node scripts/postprocess.mjs --config config/postprocess.example.json"
+  },
+  "license": "MIT"
+}

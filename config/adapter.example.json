@@ -1,0 +1,50 @@
+{
+  "_readme": "站点适配模板（脱敏版）。所有 <TODO ...> 都必须由你的 AI 从 probe outline / probe net 的实测结果里补齐，禁止凭猜测填写。字段说明见 references/adapter-authoring.md。",
+  "site": "<TODO: 站点名称>",
+  "origin": "<TODO: https://…>",
+  "login": {
+    "required": true,
+    "check": "<TODO: 判断已登录的页面条件，如某个只有登录后才出现的元素选择器>",
+    "howTo": "node scripts/launch.mjs --visible → 人工登录一次（验证码/扫码都在窗口里完成）→ 之后同一 profile 免登"
+  },
+  "list": {
+    "mode": "<TODO: xhr-json（接口分页） | dom-scroll（滚动加载，从 DOM 提取）>",
+    "endpoint": "<TODO: 从 netlog 里找到的列表接口 URL，去掉易变的 query>",
+    "method": "<TODO: GET | POST>",
+    "params": {
+      "<TODO 参数名>": "<TODO 含义 / 取值来源>"
+    },
+    "itemsPath": "<TODO: 响应 JSON 里条目数组的路径，如 data.list；在 netlog 的 bodySample 里确认>",
+    "pageParam": "<TODO: 页码参数名>",
+    "sizeParam": "<TODO: 每页条数参数名>",
+    "pageSize": 30,
+    "lastPageRule": "<TODO: 怎么判断到底了，如 items.length < pageSize 或 total 字段>"
+  },
+  "item": {
+    "id": "<TODO: 条目唯一 id 的字段名>",
+    "name": "<TODO: 名称字段>",
+    "size": "<TODO: 大小字段（若为字节）>",
+    "isDir": "<TODO: 是否目录的字段与判断值>"
+  },
+  "detail": {
+    "endpoint": "<TODO: 详情/子列表接口（若与 list 同一个就填 same）>",
+    "itemsPath": "<TODO: 详情响应里子条目路径>"
+  },
+  "download": {
+    "mode": "<TODO: api-link（接口返回直链） | ui-click（只能点页面按钮）>",
+    "endpoint": "<TODO: 取直链的接口>",
+    "linkPath": "<TODO: 响应里直链字段路径>",
+    "expires": "<TODO: 直链有效期/是否一次性；过期后如何重新取>"
+  },
+  "ui": {
+    "selectors": {
+      "<TODO 用途，如 搜索框/下一页/全选>": "<TODO: CSS 选择器，来自 probe outline>"
+    }
+  },
+  "rate": {
+    "minDelayMs": 1500,
+    "maxDelayMs": 4000,
+    "maxRetries": 2,
+    "stopOn": ["<TODO: 触发即停的信号，如验证码/限流页面特征>"]
+  }
+}

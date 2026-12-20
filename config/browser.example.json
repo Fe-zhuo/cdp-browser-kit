@@ -1,0 +1,11 @@
+{
+  "_comment": "node scripts/launch.mjs --config config/browser.example.json。命令行参数优先于这里的值；profile 留空表示用系统临时目录下的 cdp-agent-profile。",
+  "port": 9333,
+  "browser": "edge",
+  "profile": "",
+  "startUrl": "about:blank",
+  "windowSize": "1280,800",
+  "silent": false,
+  "readyTimeoutSec": 20,
+  "extraArgs": []
+}

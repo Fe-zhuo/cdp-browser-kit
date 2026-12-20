@@ -1,0 +1,40 @@
+{
+  "_comment": "node scripts/postprocess.mjs --config config/postprocess.example.json。input/output 相对本配置文件所在目录；先复制成你自己的工作配置再改。",
+  "input": "../incoming",
+  "output": "../out",
+  "steps": [
+    {
+      "_comment": "1) 扫描输入目录：include/exclude 用 glob（** 跨目录，* 不跨）",
+      "op": "collect",
+      "include": ["**/*"],
+      "exclude": ["**/~$*", "**/.DS_Store", "**/Thumbs.db"]
+    },
+    {
+      "_comment": "2) 按类型分目录复制一份：{ext}/{name}.{ext}，同名自动加 -2、-3",
+      "op": "copy",
+      "to": "{ext}/{name}.{ext}",
+      "onConflict": "rename"
+    },
+    {
+      "_comment": "3) 把所有文本/笔记类文件按顺序拼成一份合集（需按需改 include）",
+      "op": "concat",
+      "include": ["**/*.md", "**/*.txt"],
+      "to": "merged.md",
+      "title": "合并稿"
+    },
+    {
+      "_comment": "4) 打 zip 包：root 是包内顶层目录名，留空则平铺在根",
+      "op": "zip",
+      "include": ["**/*"],
+      "to": "bundle.zip",
+      "root": "files"
+    },
+    {
+      "_comment": "5) 输出清单：.md 为表格，.csv 带 BOM 可直接用 Excel 打开；columns 可选 index/rel/name/ext/size/size_kb/mtime",
+      "op": "manifest",
+      "include": ["**/*"],
+      "to": "index.md",
+      "columns": ["index", "rel", "size_kb", "mtime"]
+    }
+  ]
+}
